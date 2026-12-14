@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { makePaymentLink, paymentReady, telephoneLink } from '../src/payment.js';
+import { services } from '../src/services.js';
+
+const fixtures = [
+  { name: 'Fabrication', upiId: 'fabrication@example', upiName: 'Fabrication Team', bookingFee: 100 },
+  { name: 'Electrical', upiId: 'electrical@example', upiName: 'Electrical Team', bookingFee: 200 },
+  { name: 'Technology', upiId: 'technology@example', upiName: 'Technology Team', bookingFee: 300 },
+];
+
+test('each service payment uses its own account, charge and customer note', () => {
+  for (const service of fixtures) {
+    const link = new URL(makePaymentLink(service, '  Asha  Rao  '));
+    assert.equal(link.protocol, 'upi:');
+    assert.equal(link.hostname, 'pay');
+    assert.equal(link.searchParams.get('pa'), service.upiId);
+    assert.equal(link.searchParams.get('pn'), service.upiName);
+    assert.equal(link.searchParams.get('am'), service.bookingFee.toFixed(2));
+    assert.equal(link.searchParams.get('cu'), 'INR');
+    assert.equal(link.searchParams.get('tn'), `H Company - ${service.name} - Asha Rao`);
+  }
+});
+
+test('payment requests require a name and complete verified service details', () => {
+  assert.equal(makePaymentLink(fixtures[0], '  '), null);
+  assert.equal(makePaymentLink({ ...fixtures[0], upiId: '' }, 'Asha'), null);
+  assert.equal(makePaymentLink({ ...fixtures[0], upiName: '' }, 'Asha'), null);
+  assert.equal(makePaymentLink({ ...fixtures[0], bookingFee: 0 }, 'Asha'), null);
+  assert.deepEqual(services.map((service) => service.id), ['fabrication', 'electrical', 'technology']);
+});
+
+test('name is safely encoded in the payment note', () => {
+  const link = new URL(makePaymentLink(fixtures[1], 'Asha & 李'));
+  assert.equal(link.searchParams.get('tn'), 'H Company - Electrical - Asha & 李');
+  assert.equal(link.searchParams.get('pa'), 'electrical@example');
+});
+
+test('phone links accept formatted phone numbers and reject invalid values', () => {
+  assert.equal(telephoneLink('+91 98765-43210'), 'tel:+919876543210');
+  assert.equal(telephoneLink(''), null);
+  assert.equal(telephoneLink('javascript:alert(1)'), null);
+});

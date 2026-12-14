@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f0" />
+    <meta name="description" content="Talk to H Company about fabrication, electrical and technology services. Your first conversation is free." />
+    <title>H Company | Good work starts with a conversation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="H Company home"><span class="brand-mark">H<span>.</span></span><span class="brand-text">H COMPANY<small>HERE TO HELP</small></span></a>
+        <nav aria-label="Main navigation"><a href="#services">Our services</a><a href="#how-it-works">How it works</a></nav>
+        <a class="header-cta" href="#services">Let's get started <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <div class="hero-content">
+          <div class="eyebrow"><span></span> YOUR LOCAL SERVICE PARTNER</div>
+          <h1>Good work starts with a <em>conversation.</em></h1>
+          <p>Tell us what you need. We'll talk it through, help you understand the next steps, and take it from there.</p>
+          <div class="hero-actions"><a href="#services" class="button button-dark">Explore our services <span aria-hidden="true">↗</span></a><span class="free-note"><span class="check-circle">✓</span> Your first call is free</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-center"><span class="art-h">H<span>.</span></span><span>HERE FOR<br />WHAT'S NEXT.</span></div>
+          <div class="art-label art-label-top"><span class="art-label-icon">✳</span><span>GOOD PEOPLE<br /><b>GOOD WORK</b></span></div>
+          <div class="art-label art-label-bottom"><span class="art-spark">✦</span><span>ONE CALL<br /><b>CAN GET IT STARTED</b></span></div>
+          <span class="art-index">01 — 03</span>
+        </div>
+      </section>
+
+      <div class="trust-strip"><div class="container trust-inner"><span><i>✳</i> REAL CONVERSATIONS</span><span><i>✳</i> CLEAR NEXT STEPS</span><span><i>✳</i> SERVICES FOR EVERYDAY NEEDS</span><span><i>✳</i> YOUR FIRST CALL IS FREE</span></div></div>
+
+      <section class="services-section container" id="services">
+        <div class="section-heading"><div><div class="eyebrow"><span></span> WHAT CAN WE HELP WITH?</div><h2>Pick a service.<br /><em>Let's talk.</em></h2></div><p>Choose the service that fits your need. We'll connect you with the right team for a friendly, free conversation.</p></div>
+        <div class="service-grid" role="group" aria-label="Choose a service">
+          <button class="service-card" type="button" data-service="fabrication" aria-pressed="false"><span class="card-top"><span class="service-icon">✳</span><span class="card-number">01 / 03</span></span><span class="card-name">Fabrication</span><span class="card-description">Metalwork, repairs and custom fabrication for your space.</span><span class="card-link">Select service <span>↗</span></span></button>
+          <button class="service-card" type="button" data-service="electrical" aria-pressed="false"><span class="card-top"><span class="service-icon">ϟ</span><span class="card-number">02 / 03</span></span><span class="card-name">Electrical</span><span class="card-description">From small fixes to electrical work you can count on.</span><span class="card-link">Select service <span>↗</span></span></button>
+          <button class="service-card" type="button" data-service="technology" aria-pressed="false"><span class="card-top"><span class="service-icon">⌘</span><span class="card-number">03 / 03</span></span><span class="card-name">Technology</span><span class="card-description">Practical help with devices, systems and technology.</span><span class="card-link">Select service <span>↗</span></span></button>
+        </div>
+        <div id="call-panel" class="call-panel" hidden tabindex="-1" aria-live="polite">
+          <div class="call-icon" aria-hidden="true">☎</div><div class="call-copy"><div class="panel-kicker">FIRST THINGS FIRST · FREE CALL</div><h3>Let's talk <span id="selected-service"></span>.</h3><p>Give us a call and tell us what you need. We'll discuss the work and the next steps together.</p></div>
+          <div class="call-actions"><a id="call-button" class="button button-light" href="#" hidden>Call now <span aria-hidden="true">↗</span></a><span class="phone-number" id="phone-number"></span><button id="open-booking" class="text-button" type="button">I've spoken to the team <span aria-hidden="true">→</span></button></div>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works"><div class="container"><div class="how-heading"><div><div class="eyebrow"><span></span> SIMPLE FROM THE START</div><h2>Here's how<br /><em>it works.</em></h2></div><p>No complicated steps. Just a conversation to get things moving.</p></div><div class="steps"><article><div class="step-number">01 <span>↗</span></div><h3>Choose & call</h3><p>Pick a service and give us a call. Your first conversation is always free.</p></article><article><div class="step-number">02 <span>↗</span></div><h3>Talk it through</h3><p>Tell us what you need. We'll discuss the details and explain what comes next.</p></article><article><div class="step-number">03 <span>↗</span></div><h3>Book when ready</h3><p>If you agree to proceed, pay the booking charge and give us a call back.</p></article></div><div class="booking-rule"><span>✳</span> Visits and work begin after your booking is confirmed.</div></div></section>
+      <section class="closing container"><div><div class="eyebrow"><span></span> WE'RE HERE TO HELP</div><h2>Have something<br />in mind? <em>Let's talk.</em></h2></div><a href="#services" class="button button-dark">Find your service <span aria-hidden="true">↗</span></a></section>
+    </main>
+    <footer><div class="container footer-inner"><a href="#top" class="brand footer-brand"><span class="brand-mark">H<span>.</span></span><span class="brand-text">H COMPANY<small>HERE TO HELP</small></span></a><p>Good work starts with a conversation.</p><span>© H Company</span></div></footer>
+
+    <dialog id="booking-dialog" aria-labelledby="booking-title"><div class="dialog-inner"><div class="dialog-top"><span class="panel-kicker">BOOK AFTER YOUR CALL</span><button id="close-booking" class="close-button" type="button" aria-label="Close booking">×</button></div><h2 id="booking-title">Let's get you booked.</h2><p class="dialog-intro">Agreed to go ahead with <strong id="booking-service"></strong>? Enter your name to pay the booking charge.</p><label for="customer-name">Your name</label><input id="customer-name" type="text" autocomplete="name" maxlength="80" placeholder="Enter your name" /><p class="input-hint">Your name and service will be included in the payment note.</p><div class="payment-box"><div class="payment-row"><span>Booking charge</span><strong id="booking-fee">Not available yet</strong></div><div id="payment-unavailable" class="payment-message" hidden>Payment details for this service aren't available yet. Please contact our team.</div><div id="payment-prompt" class="payment-message" hidden>Enter your name above to see payment options.</div><div id="payment-options" hidden><div class="qr-wrap"><img id="payment-qr" width="180" height="180" alt="Scan this QR code to pay the booking charge" /><p>Scan with your UPI app<br /><span>or pay directly on your phone</span></p></div><div class="upi-row"><div><span>UPI ID</span><strong id="upi-id"></strong></div><button id="copy-upi" class="copy-button" type="button">Copy</button></div><p id="copy-status" class="copy-status" role="status"></p><a id="pay-button" class="button button-dark pay-button" href="#">Pay with UPI <span aria-hidden="true">↗</span></a></div></div><p class="after-payment"><strong>After paying, please call us back.</strong> We'll check your payment and confirm your booking before arranging a visit.</p></div></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
