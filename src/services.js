@@ -23,9 +23,9 @@ export const services = [
     id: 'technology',
     name: 'Technology',
     description: 'Practical help with devices, systems and technology.',
-    phone: '',
-    bookingFee: null,
-    upiId: '',
-    upiName: '',
+    phone: '+91 7483198580',
+    bookingFee: 149,
+    upiId: 'masalaoats69@axl',
+    upiName: 'K Mohammed Thoukeer',
   },
 ];
