@@ -56,6 +56,8 @@ function setLanguage(nextLanguage) {
 async function updatePayment() {
   const service = selectedService;
   const request = ++qrGeneration;
+  const manualQr = typeof service.qrImage === 'string' ? service.qrImage.trim() : '';
+  $('#name-hint').textContent = t(manualQr ? 'manualNameHint' : 'nameHint');
   const ready = paymentReady(service);
   const uri = makePaymentLink(service, nameInput.value);
   $('#booking-fee').textContent = ready ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(service.bookingFee) : t('notAvailable');
@@ -69,7 +71,17 @@ async function updatePayment() {
     if (request !== qrGeneration || !dialog.open) return;
     paymentError = false;
     $('#payment-unavailable').hidden = true;
-    $('#payment-qr').src = qr;
+    const qrImage = $('#payment-qr');
+    const qrNotice = $('#qr-notice');
+    qrNotice.hidden = !manualQr;
+    qrNotice.textContent = manualQr ? t('manualQrNotice') : '';
+    qrImage.onerror = manualQr ? () => {
+      if (request !== qrGeneration || !dialog.open) return;
+      qrImage.onerror = null;
+      qrImage.src = qr;
+      qrNotice.textContent = t('qrFallbackNotice');
+    } : null;
+    qrImage.src = manualQr || qr;
     $('#upi-id').textContent = service.upiId.trim();
     $('#pay-button').href = uri;
     $('#payment-options').hidden = false;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 144">
+ <rect width="160" height="144" rx="16" fill="#f8e9db"/><path d="M0 111h160v33H0z" fill="#e7cbb5"/><path d="M14 25h132v78H14z" fill="#fff7ed"/><path d="M12 52h136M12 82h136" stroke="#ba8971" stroke-width="5"/>
+ <!-- Wires, switches and electrical supplies -->
+ <circle cx="35" cy="39" r="10" fill="none" stroke="#d87a51" stroke-width="5"/><circle cx="35" cy="39" r="4" fill="none" stroke="#d87a51" stroke-width="2"/><rect x="55" y="29" width="19" height="20" rx="3" fill="#e7ece3" stroke="#8ca698" stroke-width="2"/><path d="M62 35h5v8h-5z" fill="#678b79"/><path d="M88 28h16v22H88z" fill="#f6c67c"/><path d="M93 24h6v4h-6zM94 34v9m5-9v9" stroke="#b9844a" stroke-width="2"/><path d="M121 27c-7 0-10 6-10 11 0 4 3 7 6 9h8c3-2 6-5 6-9 0-5-3-11-10-11z" fill="#f9d985" stroke="#bc9561" stroke-width="2"/><path d="M117 50h8" stroke="#9b8879" stroke-width="3"/>
+ <circle cx="35" cy="69" r="11" fill="none" stroke="#527c69" stroke-width="5"/><circle cx="35" cy="69" r="5" fill="none" stroke="#527c69" stroke-width="2"/><rect x="59" y="58" width="20" height="20" rx="3" fill="#fff" stroke="#a9bcae" stroke-width="2"/><circle cx="66" cy="65" r="2" fill="#637f70"/><circle cx="72" cy="65" r="2" fill="#637f70"/><circle cx="69" cy="71" r="2" fill="#637f70"/><path d="M94 62h18v13H94z" fill="#da956e"/><path d="M120 60h14v17h-14z" fill="#7d9a84"/>
+ <path d="M13 104h134v12H13z" fill="#855f4c"/><path d="M20 116h120v28H20z" fill="#b48468"/><path d="M31 124h42m15 0h42" stroke="#d4ad8f" stroke-width="3"/>
+</svg>

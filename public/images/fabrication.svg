@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 144">
+ <rect width="160" height="144" rx="16" fill="#dbe9df"/><path d="M0 108h160v36H0z" fill="#bdcfbc"/><path d="M0 103h160" stroke="#9db7a3" stroke-width="2"/>
+ <!-- Workshop wall and metal gate -->
+ <path d="M11 23h55v80H11z" fill="#b9cdbb"/><path d="M16 29h45v72H16zM16 51h45M16 75h45M27 29v72M38 29v72M50 29v72" fill="none" stroke="#496c5a" stroke-width="3"/><path d="M22 38l6-6m16 10 6-6m-24 27 6-6m13 31 6-6" stroke="#f4d29d" stroke-width="2"/>
+ <!-- Fabricator at workbench -->
+ <path d="M76 114l8-29 20-5 12 35" fill="#2c5c4b"/><path d="M93 80l-5 14 13 8 13-13-10-13" fill="#ddb28d"/><path d="M89 58c-1-13 8-20 19-17 8 2 12 10 10 19l-5 18H98z" fill="#b97e5d"/><path d="M87 56c0-13 8-22 20-21 8 1 14 6 15 14l-5 2-3 12H94z" fill="#34514b"/><path d="M98 50h21l-3 17H99z" fill="#203c39" stroke="#789994" stroke-width="2"/><path d="M81 88l-15 14 7 6 17-10M112 91l17 9-4 8-20-7" fill="none" stroke="#d8a583" stroke-width="8" stroke-linecap="round"/>
+ <path d="M59 111h89v6H59zM68 117l-4 21m76-21 4 21" fill="#506b5d" stroke="#506b5d" stroke-width="4"/><path d="M70 109h63" stroke="#243f39" stroke-width="4"/><path d="M123 98l7 10" stroke="#f6f7e9" stroke-width="3"/><path d="M131 98l3-5m0 8 7-2m-7 7 5 5m-10-13-2-6" stroke="#f4a34e" stroke-width="2" stroke-linecap="round"/>
+</svg>
