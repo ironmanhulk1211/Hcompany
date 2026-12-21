@@ -6,7 +6,7 @@ export const services = [
     name: 'Fabrication',
     description: 'Metalwork, repairs and custom fabrication for your space.',
     image: '/images/fabrication.jpg',
-    phone: '+91 8217586157',
+    phone: '+918217586157',
     bookingFee: 149,
     upiId: '8217586157-2@ybl',
     upiName: 'Mohammad Gouse Peer Basha',
