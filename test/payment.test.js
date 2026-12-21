@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
+import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
 import { services } from '../src/services.js';
 
 const fixtures = [
@@ -51,4 +51,17 @@ test('custom QR images are selected per service and duplicate files fail closed'
   assert.equal(serviceQrImage(images, 'technology'), '/assets/technology.png');
   assert.equal(serviceQrImage(images, 'electrical'), null);
   assert.throws(() => serviceQrImage({ ...images, './qr-images/technology.webp': '/assets/old.webp' }, 'technology'));
+});
+
+test('iOS payment links preserve the service, amount and customer note', () => {
+  for (const [app, prefix] of [['phonepe', 'phonepe://pay?'], ['googlepay', 'gpay://upi/pay?']]) {
+    for (const service of fixtures) {
+      const link = makeAppPaymentLink(service, 'Asha & 李', app);
+      const original = makePaymentLink(service, 'Asha & 李');
+      assert.equal(link, prefix + original.slice('upi://pay?'.length));
+    }
+  }
+  assert.equal(makeAppPaymentLink(fixtures[0], ' ', 'phonepe'), null);
+  assert.equal(makeAppPaymentLink({ ...fixtures[0], upiId: '' }, 'Asha', 'googlepay'), null);
+  assert.equal(makeAppPaymentLink(fixtures[0], 'Asha', 'unknown'), null);
 });

@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
 import { services } from './services.js';
-import { makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from './payment.js';
+import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from './payment.js';
 import { translations } from './translations.js';
 import './style.css';
 
@@ -9,6 +9,7 @@ const $ = (selector) => document.querySelector(selector);
 const cards = [...document.querySelectorAll('.service-card')];
 const dialog = $('#booking-dialog');
 const nameInput = $('#customer-name');
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let selectedService;
 let qrGeneration = 0;
 let language = 'en';
@@ -85,6 +86,12 @@ async function updatePayment() {
     $('#payment-qr').src = qr;
     $('#upi-id').textContent = service.upiId.trim();
     $('#pay-button').href = uri;
+    $('#pay-button').hidden = isIOS;
+    $('#ios-pay-options').hidden = !isIOS;
+    if (isIOS) {
+      $('#pay-phonepe').href = makeAppPaymentLink(service, nameInput.value, 'phonepe');
+      $('#pay-googlepay').href = makeAppPaymentLink(service, nameInput.value, 'googlepay');
+    }
     $('#payment-options').hidden = false;
   } catch {
     if (request !== qrGeneration || !dialog.open) return;
@@ -111,6 +118,12 @@ cards.forEach((card) => card.querySelector('.service-book').addEventListener('cl
 document.querySelectorAll('[data-language]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
 $('#close-booking').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => { qrGeneration++; });
+document.addEventListener('touchstart', (event) => {
+  if (document.activeElement !== nameInput) return;
+  if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable], label[for="customer-name"]')) return;
+  nameInput.blur();
+}, { passive: true });
+nameInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') nameInput.blur(); });
 nameInput.addEventListener('input', () => { copyStatus = ''; $('#copy-status').textContent = ''; paymentError = false; updatePayment(); });
 $('#copy-upi').addEventListener('click', async () => {
   try {

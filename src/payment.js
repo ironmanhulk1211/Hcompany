@@ -17,6 +17,14 @@ export function makePaymentLink(service, customerName) {
   return `upi://pay?${params.toString()}`;
 }
 
+// Keep the same UPI fields when directing an iPhone user to a specific app.
+export function makeAppPaymentLink(service, customerName, app) {
+  const uri = makePaymentLink(service, customerName);
+  if (!uri) return null;
+  const prefix = app === 'phonepe' ? 'phonepe://pay?' : app === 'googlepay' ? 'gpay://upi/pay?' : null;
+  return prefix ? prefix + uri.slice('upi://pay?'.length) : null;
+}
+
 export function telephoneLink(phone) {
   const normalized = phone.replace(/[\s().-]/g, '');
   return /^\+?[0-9]{6,15}$/.test(normalized) ? `tel:${normalized}` : null;
