@@ -108,6 +108,8 @@ cards.forEach((card) => card.querySelector('.service-book').addEventListener('cl
   if (!selectedService) return;
   $('#booking-service').textContent = serviceName(selectedService);
   nameInput.value = '';
+  $('#ios-choices').open = false;
+  $('#other-upi-choice').open = false;
   paymentError = false;
   copyStatus = '';
   $('#copy-status').textContent = '';

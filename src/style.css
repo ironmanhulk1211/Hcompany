@@ -108,6 +108,10 @@ dialog::backdrop { background: #12271ed1; }
 .copy-status { font-size: 11px; color: #4f6d56; }
 .copy-status:not(:empty) { margin-top: 8px; }
 .pay-button { width: 100%; margin-top: 14px; }
+.upi-choices summary { cursor: pointer; list-style: none; }
+.upi-choices summary::-webkit-details-marker { display: none; }
+.upi-choice { margin-top: 8px; border: 1px solid #cbd9ca; background: #fff; color: #204b38; }
+.upi-choice:hover { background: #edf4e9; }
 .ios-pay-hint { margin-top: 10px; color: #637568; font-size: 11px; line-height: 1.5; }
 .after-payment { font-size: 12px; line-height: 1.7; color: #647568; margin-top: 20px; }
 .after-payment strong { color: #294936; }
