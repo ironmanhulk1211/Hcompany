@@ -1,9 +1,10 @@
 import QRCode from 'qrcode';
 import { services } from './services.js';
-import { makePaymentLink, paymentReady, telephoneLink } from './payment.js';
+import { makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from './payment.js';
 import { translations } from './translations.js';
 import './style.css';
 
+const qrImages = import.meta.glob('./qr-images/*.{png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' });
 const $ = (selector) => document.querySelector(selector);
 const cards = [...document.querySelectorAll('.service-card')];
 const dialog = $('#booking-dialog');
@@ -65,9 +66,19 @@ async function updatePayment() {
   $('#payment-unavailable').hidden = ready && !paymentError;
   $('#payment-prompt').hidden = !ready || Boolean(uri) || paymentError;
   $('#payment-options').hidden = true;
-  if (!uri) return;
   try {
-    const qr = await QRCode.toDataURL(uri, { width: 360, margin: 2, errorCorrectionLevel: 'M', color: { dark: '#152921', light: '#ffffff' } });
+    const customQr = serviceQrImage(qrImages, service.id);
+    $('#name-hint').hidden = Boolean(customQr);
+    $('#custom-name-hint').hidden = !customQr;
+    $('#custom-qr-hint').hidden = !customQr;
+    if (!uri) return;
+    const qr = customQr || await QRCode.toDataURL(uri, { width: 360, margin: 2, errorCorrectionLevel: 'M', color: { dark: '#152921', light: '#ffffff' } });
+    if (customQr) await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = customQr;
+    });
     if (request !== qrGeneration || !dialog.open) return;
     paymentError = false;
     $('#payment-unavailable').hidden = true;
@@ -78,6 +89,7 @@ async function updatePayment() {
   } catch {
     if (request !== qrGeneration || !dialog.open) return;
     paymentError = true;
+    $('#payment-prompt').hidden = true;
     $('#payment-unavailable').textContent = t('paymentError');
     $('#payment-unavailable').hidden = false;
   }
