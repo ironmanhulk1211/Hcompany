@@ -6,7 +6,23 @@ A call-first service website. Customers select a service, call the team, and ent
 
 ## Configure services
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:6091306ee47dbd982972e0aa19f9209b3c6a2bf943d1a302f9fc9e7ce08e0f23 -->
+
 In `src/services.js`, set the verified `phone`, numeric `bookingFee` in rupees, `upiId`, and `upiName` for each service. Use that service's own account details. Phone and payment options remain unavailable until their respective details are configured. The QR code and UPI link are generated from the selected service and customer name; payment apps may handle the note differently. Test each account and payment app before accepting payments.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7ed95cf9ce84d807e08021d07aaecc5d4defac7a16c2796f5498a38668acaad2 -->
+
+To add your own service photos, replace the images in `public/images/`, or add new files there and set each service's `image` in `src/services.js` to its path, for example `'/images/fabrication.jpg'`. Leave `image` empty to show the card without a photo. Landscape images work best; they are cropped to fit the card.
+
+The temporary photos are from Unsplash: [fabrication by Christopher Burns](https://unsplash.com/photos/person-holding-tool-during-daytime-8KfCR12oeUM), [electrical by Emmanuel Ikwuegbu](https://unsplash.com/photos/electrician-installing-wiring-with-yellow-hardhat-_2AlIm-F6pw), and [technology by Clint Bustrillos](https://unsplash.com/photos/man-repairing-android-smartphone-K7OUs6y_cm8).
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Run
 

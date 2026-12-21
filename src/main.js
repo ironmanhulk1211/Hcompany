@@ -6,7 +6,6 @@ import './style.css';
 
 const $ = (selector) => document.querySelector(selector);
 const cards = [...document.querySelectorAll('.service-card')];
-const callPanel = $('#call-panel');
 const dialog = $('#booking-dialog');
 const nameInput = $('#customer-name');
 let selectedService;
@@ -23,17 +22,21 @@ try {
 const t = (key) => translations[language][key];
 const serviceName = (service) => t(service.id) || service.name;
 
-function renderService() {
-  if (!selectedService) return;
-  cards.forEach((card) => card.setAttribute('aria-pressed', String(card.dataset.service === selectedService.id)));
-  $('#selected-service').textContent = serviceName(selectedService);
-  const link = telephoneLink(selectedService.phone);
-  const callButton = $('#call-button');
-  callButton.hidden = !link;
-  if (link) callButton.href = link;
-  else callButton.removeAttribute('href');
-  $('#phone-number').textContent = link ? selectedService.phone : t('phoneUnavailable');
-  callPanel.hidden = false;
+function renderCards() {
+  cards.forEach((card) => {
+    const service = services.find((item) => item.id === card.dataset.service);
+    if (!service) return;
+    const link = telephoneLink(service.phone);
+    const call = card.querySelector('.service-call');
+    call.hidden = !link;
+    if (link) call.href = link;
+    else call.removeAttribute('href');
+    card.querySelector('.service-call-unavailable').hidden = Boolean(link);
+    card.querySelector('.phone-unavailable').hidden = Boolean(link);
+    const image = card.querySelector('.service-image');
+    image.hidden = !service.image;
+    if (service.image) image.querySelector('img').src = service.image;
+  });
 }
 
 function setLanguage(nextLanguage) {
@@ -46,7 +49,6 @@ function setLanguage(nextLanguage) {
   document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => { element.placeholder = t(element.dataset.i18nPlaceholder); });
   document.querySelectorAll('[data-i18n-alt]').forEach((element) => { element.alt = t(element.dataset.i18nAlt); });
   document.querySelectorAll('[data-language]').forEach((button) => { button.setAttribute('aria-pressed', String(button.dataset.language === language)); });
-  renderService();
   if (selectedService) $('#booking-service').textContent = serviceName(selectedService);
   $('#copy-status').textContent = copyStatus ? t(copyStatus) : '';
   if (dialog.open) updatePayment();
@@ -81,14 +83,9 @@ async function updatePayment() {
   }
 }
 
-cards.forEach((card) => card.addEventListener('click', () => {
+renderCards();
+cards.forEach((card) => card.querySelector('.service-book').addEventListener('click', () => {
   selectedService = services.find((service) => service.id === card.dataset.service);
-  if (!selectedService) return;
-  renderService();
-  callPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}));
-document.querySelectorAll('[data-language]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
-$('#open-booking').addEventListener('click', () => {
   if (!selectedService) return;
   $('#booking-service').textContent = serviceName(selectedService);
   nameInput.value = '';
@@ -98,7 +95,8 @@ $('#open-booking').addEventListener('click', () => {
   dialog.showModal();
   updatePayment();
   nameInput.focus();
-});
+}));
+document.querySelectorAll('[data-language]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
 $('#close-booking').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => { qrGeneration++; });
 nameInput.addEventListener('input', () => { copyStatus = ''; $('#copy-status').textContent = ''; paymentError = false; updatePayment(); });

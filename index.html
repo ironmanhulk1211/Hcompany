@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#173f31" />
+    <meta name="theme-color" content="#f7f7f2" />
     <meta name="description" content="Choose a service, talk to our team and book with H Company." />
     <title>H Company | Local help, made simple</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,37 +13,88 @@
   <body>
     <div class="app-shell">
       <header class="site-header">
-        <a class="brand" href="#top" aria-label="H Company home" data-i18n-aria="brandHome"><span class="brand-mark">H<span>.</span></span><span>H COMPANY<small data-i18n="brandTag">HERE TO HELP</small></span></a>
-        <div class="language-picker" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
-          <button type="button" data-language="en" lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिंदी</button>
-          <button type="button" data-language="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+        <a class="brand" href="#top" aria-label="H Company home" data-i18n-aria="brandHome">
+          <span class="brand-mark">H<span>.</span></span><span>H COMPANY<small data-i18n="brandTag">HERE TO HELP</small></span>
+        </a>
+        <div class="header-right">
+          <span class="header-note" data-i18n="eyebrow">YOUR LOCAL SERVICE PARTNER</span>
+          <div class="language-picker" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
+            <button type="button" data-language="en" lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिंदी</button>
+            <button type="button" data-language="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+          </div>
         </div>
       </header>
 
       <main id="top">
         <section class="welcome" aria-labelledby="welcome-title">
-          <div class="welcome-copy"><div class="eyebrow"><span></span> <span data-i18n="eyebrow">YOUR LOCAL SERVICE PARTNER</span></div><h1 id="welcome-title" data-i18n="headline">A little help goes a long way.</h1><p data-i18n="intro">Choose a service and let's talk about what you need.</p><div class="free-call"><span>✳</span> <span data-i18n="freeCall">Your first call is free</span></div></div>
-          <div class="welcome-art" aria-hidden="true"><span class="art-star">✳</span><span class="art-h">H<span>.</span></span><span class="art-line"></span></div>
+          <div class="welcome-copy">
+            <div class="eyebrow"><span></span><span data-i18n="eyebrow">YOUR LOCAL SERVICE PARTNER</span></div>
+            <h1 id="welcome-title" data-i18n="headline">A little help goes a long way.</h1>
+            <p data-i18n="intro">Choose a service and let's talk about what you need.</p>
+            <a class="hero-link" href="#services"><span data-i18n="serviceKicker">LET'S GET STARTED</span><span aria-hidden="true">↘</span></a>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-grid"></div>
+            <span class="art-top">H COMPANY / 01—03</span>
+            <div class="art-orbit art-orbit-one"></div><div class="art-orbit art-orbit-two"></div>
+            <div class="art-core"><span>H<span>.</span></span></div>
+            <span class="art-spark">✳</span><span class="art-bottom">A LITTLE HELP<br />GOES A LONG WAY.</span>
+          </div>
+          <div class="free-call"><span aria-hidden="true">✳</span><span data-i18n="freeCall">Your first call is free</span></div>
         </section>
 
         <section class="services-section" id="services" aria-labelledby="services-title">
-          <div class="section-heading"><div><span class="section-kicker" data-i18n="serviceKicker">LET'S GET STARTED</span><h2 id="services-title" data-i18n="servicesTitle">What do you need help with?</h2></div><span class="heading-spark" aria-hidden="true">✳</span></div>
+          <div class="section-heading"><div><span class="section-kicker"><span class="kicker-number">01 /</span> <span data-i18n="serviceKicker">LET'S GET STARTED</span></span><h2 id="services-title" data-i18n="servicesTitle">What do you need help with?</h2></div><span class="heading-spark" aria-hidden="true">✳</span></div>
           <div class="service-grid" role="group" aria-label="Choose a service" data-i18n-aria="chooseService">
-            <button class="service-card" type="button" data-service="fabrication" aria-pressed="false"><span class="service-icon fabrication" aria-hidden="true">✳</span><span class="service-text"><strong data-i18n="fabrication">Fabrication</strong><small data-i18n="fabricationDesc">Metalwork, repairs & custom work</small></span><span class="card-arrow" aria-hidden="true">↗</span></button>
-            <button class="service-card" type="button" data-service="electrical" aria-pressed="false"><span class="service-icon electrical" aria-hidden="true">ϟ</span><span class="service-text"><strong data-i18n="electrical">Electrical</strong><small data-i18n="electricalDesc">Fixes, fittings & electrical work</small></span><span class="card-arrow" aria-hidden="true">↗</span></button>
-            <button class="service-card" type="button" data-service="technology" aria-pressed="false"><span class="service-icon technology" aria-hidden="true">⌘</span><span class="service-text"><strong data-i18n="technology">Technology</strong><small data-i18n="technologyDesc">Help with devices & systems</small></span><span class="card-arrow" aria-hidden="true">↗</span></button>
-          </div>
-          <div id="call-panel" class="call-panel" hidden tabindex="-1" aria-live="polite">
-            <div class="call-panel-top"><span class="call-icon" aria-hidden="true">☎</span><div><span class="panel-kicker" data-i18n="callKicker">LET'S TALK</span><h3 id="selected-service"></h3></div></div>
-            <p data-i18n="callDescription">Tell us what you need. We'll talk through the details and next steps.</p>
-            <div class="call-actions"><a id="call-button" class="button button-light" href="#" hidden><span data-i18n="callNow">Call now</span><span aria-hidden="true">↗</span></a><span class="phone-number" id="phone-number"></span><button id="open-booking" class="text-button" type="button"><span data-i18n="spoken">I've spoken to the team</span> <span aria-hidden="true">→</span></button></div>
+            <article class="service-card" data-service="fabrication">
+              <div class="service-image" hidden><img alt="" loading="lazy" /></div>
+              <div class="service-body">
+                <span class="card-number" aria-hidden="true">01 / 03</span>
+                <div class="service-text"><h3 id="service-fabrication" data-i18n="fabrication">Fabrication</h3><p data-i18n="fabricationDesc">Metalwork, repairs &amp; custom work</p></div>
+                <div class="service-actions">
+                  <a class="service-call" hidden aria-labelledby="call-fabrication service-fabrication"><span id="call-fabrication" data-i18n="callNow">Call now</span><span aria-hidden="true">↗</span></a>
+                  <button class="service-call-unavailable" type="button" disabled data-i18n="callNow">Call now</button>
+                  <button class="service-book" type="button" aria-labelledby="book-fabrication service-fabrication"><span id="book-fabrication" data-i18n="bookButton">Book after call</span><span aria-hidden="true">→</span></button>
+                </div>
+                <p class="phone-unavailable" hidden data-i18n="phoneUnavailable">Phone number coming soon</p>
+              </div>
+            </article>
+            <article class="service-card" data-service="electrical">
+              <div class="service-image" hidden><img alt="" loading="lazy" /></div>
+              <div class="service-body">
+                <span class="card-number" aria-hidden="true">02 / 03</span>
+                <div class="service-text"><h3 id="service-electrical" data-i18n="electrical">Electrical</h3><p data-i18n="electricalDesc">Fixes, fittings &amp; electrical work</p></div>
+                <div class="service-actions">
+                  <a class="service-call" hidden aria-labelledby="call-electrical service-electrical"><span id="call-electrical" data-i18n="callNow">Call now</span><span aria-hidden="true">↗</span></a>
+                  <button class="service-call-unavailable" type="button" disabled data-i18n="callNow">Call now</button>
+                  <button class="service-book" type="button" aria-labelledby="book-electrical service-electrical"><span id="book-electrical" data-i18n="bookButton">Book after call</span><span aria-hidden="true">→</span></button>
+                </div>
+                <p class="phone-unavailable" hidden data-i18n="phoneUnavailable">Phone number coming soon</p>
+              </div>
+            </article>
+            <article class="service-card" data-service="technology">
+              <div class="service-image" hidden><img alt="" loading="lazy" /></div>
+              <div class="service-body">
+                <span class="card-number" aria-hidden="true">03 / 03</span>
+                <div class="service-text"><h3 id="service-technology" data-i18n="technology">Technology</h3><p data-i18n="technologyDesc">Help with devices &amp; systems</p></div>
+                <div class="service-actions">
+                  <a class="service-call" hidden aria-labelledby="call-technology service-technology"><span id="call-technology" data-i18n="callNow">Call now</span><span aria-hidden="true">↗</span></a>
+                  <button class="service-call-unavailable" type="button" disabled data-i18n="callNow">Call now</button>
+                  <button class="service-book" type="button" aria-labelledby="book-technology service-technology"><span id="book-technology" data-i18n="bookButton">Book after call</span><span aria-hidden="true">→</span></button>
+                </div>
+                <p class="phone-unavailable" hidden data-i18n="phoneUnavailable">Phone number coming soon</p>
+              </div>
+            </article>
           </div>
         </section>
 
-        <section class="how-section" aria-labelledby="how-title"><div class="how-heading"><div><span class="section-kicker" data-i18n="howKicker">SIMPLE FROM THE START</span><h2 id="how-title" data-i18n="howTitle">Three easy steps.</h2></div><span class="how-flower" aria-hidden="true">✳</span></div><div class="steps"><div><span>01</span><strong data-i18n="stepOne">Choose & call</strong></div><div><span>02</span><strong data-i18n="stepTwo">Talk it through</strong></div><div><span>03</span><strong data-i18n="stepThree">Book when ready</strong></div></div><p data-i18n="bookingRule">Visits and work begin after your booking is confirmed.</p></section>
+        <section class="how-section" aria-labelledby="how-title">
+          <div class="how-heading"><div><span class="section-kicker"><span class="kicker-number">02 /</span> <span data-i18n="howKicker">SIMPLE FROM THE START</span></span><h2 id="how-title" data-i18n="howTitle">Three easy steps.</h2></div><span class="how-flower" aria-hidden="true">✳</span></div>
+          <div class="how-content"><div class="steps"><div><span>01</span><strong data-i18n="stepOne">Choose &amp; call</strong></div><div><span>02</span><strong data-i18n="stepTwo">Talk it through</strong></div><div><span>03</span><strong data-i18n="stepThree">Book when ready</strong></div></div><p data-i18n="bookingRule">Visits and work begin after your booking is confirmed.</p></div>
+        </section>
       </main>
-      <footer><span>H COMPANY <span aria-hidden="true">✳</span></span><span data-i18n="footer">Here to help, every step of the way.</span></footer>
+      <footer><span>H COMPANY <span aria-hidden="true">✳</span></span><span data-i18n="footer">Here to help, every step of the way.</span><a href="#top" aria-label="H Company home" data-i18n-aria="brandHome">↑</a></footer>
     </div>
 
     <dialog id="booking-dialog" aria-labelledby="booking-title"><div class="dialog-inner"><div class="dialog-top"><span class="panel-kicker" data-i18n="bookingKicker">BOOK AFTER YOUR CALL</span><button id="close-booking" class="close-button" type="button" aria-label="Close booking" data-i18n-aria="closeBooking">×</button></div><h2 id="booking-title" data-i18n="bookingTitle">Let's get you booked.</h2><p class="dialog-intro"><span data-i18n="bookingIntro">Agreed to go ahead with</span> <strong id="booking-service"></strong><span data-i18n="bookingIntroEnd">? Enter your name to pay the booking charge.</span></p><label for="customer-name" data-i18n="yourName">Your name</label><input id="customer-name" type="text" autocomplete="name" maxlength="80" placeholder="Enter your name" data-i18n-placeholder="namePlaceholder" /><p class="input-hint" data-i18n="nameHint">Your name and service will be included in the payment note.</p><div class="payment-box"><div class="payment-row"><span data-i18n="bookingCharge">Booking charge</span><strong id="booking-fee"></strong></div><div id="payment-unavailable" class="payment-message" hidden></div><div id="payment-prompt" class="payment-message" hidden data-i18n="paymentPrompt">Enter your name above to see payment options.</div><div id="payment-options" hidden><div class="qr-wrap"><img id="payment-qr" width="180" height="180" alt="Scan this QR code to pay the booking charge" data-i18n-alt="qrAlt" /><p data-i18n="scanQr">Scan with your UPI app</p><span data-i18n="payOnPhone">or pay directly on your phone</span></div><div class="upi-row"><div><span data-i18n="upiId">UPI ID</span><strong id="upi-id"></strong></div><button id="copy-upi" class="copy-button" type="button" data-i18n="copy">Copy</button></div><p id="copy-status" class="copy-status" role="status"></p><a id="pay-button" class="button button-dark pay-button" href="#"><span data-i18n="payUpi">Pay with UPI</span><span aria-hidden="true">↗</span></a></div></div><p class="after-payment"><strong data-i18n="afterPaymentTitle">After paying, please call us back.</strong> <span data-i18n="afterPayment">We'll check your payment and confirm your booking before arranging a visit.</span></p></div></dialog>
