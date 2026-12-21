@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makePaymentLink, paymentReady, telephoneLink } from '../src/payment.js';
+import { makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
 import { services } from '../src/services.js';
 
 const fixtures = [
@@ -40,4 +40,15 @@ test('phone links accept formatted phone numbers and reject invalid values', () 
   assert.equal(telephoneLink('+91 98765-43210'), 'tel:+919876543210');
   assert.equal(telephoneLink(''), null);
   assert.equal(telephoneLink('javascript:alert(1)'), null);
+});
+
+test('custom QR images are selected per service and duplicate files fail closed', () => {
+  const images = {
+    './qr-images/fabrication.jpg': '/assets/fabrication.jpg',
+    './qr-images/technology.png': '/assets/technology.png',
+  };
+  assert.equal(serviceQrImage(images, 'fabrication'), '/assets/fabrication.jpg');
+  assert.equal(serviceQrImage(images, 'technology'), '/assets/technology.png');
+  assert.equal(serviceQrImage(images, 'electrical'), null);
+  assert.throws(() => serviceQrImage({ ...images, './qr-images/technology.webp': '/assets/old.webp' }, 'technology'));
 });
