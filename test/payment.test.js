@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
 import { services } from '../src/services.js';
+import { translations } from '../src/translations.js';
 
 const fixtures = [
   { name: 'Fabrication', upiId: 'fabrication@example', upiName: 'Fabrication Team', bookingFee: 100 },
@@ -64,4 +65,12 @@ test('iOS payment links preserve the service, amount and customer note', () => {
   assert.equal(makeAppPaymentLink(fixtures[0], ' ', 'phonepe'), null);
   assert.equal(makeAppPaymentLink({ ...fixtures[0], upiId: '' }, 'Asha', 'googlepay'), null);
   assert.equal(makeAppPaymentLink(fixtures[0], 'Asha', 'unknown'), null);
+});
+
+test('payment notes use the displayed service name', () => {
+  for (const service of services) {
+    const readyService = { ...service, upiId: 'test@example', upiName: 'Test', bookingFee: 100 };
+    const link = new URL(makePaymentLink(readyService, 'Asha'));
+    assert.equal(link.searchParams.get('tn'), `H Company - ${translations.en[service.id]} - Asha`);
+  }
 });
