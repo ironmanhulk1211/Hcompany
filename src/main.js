@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
 import { electricalShop, services } from './services.js';
-import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from './payment.js';
+import { formatBookingFee, makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from './payment.js';
 import { translations } from './translations.js';
 import './style.css';
 
@@ -62,7 +62,7 @@ async function updatePayment() {
   const request = ++qrGeneration;
   const ready = paymentReady(service);
   const uri = makePaymentLink(service, nameInput.value);
-  $('#booking-fee').textContent = ready ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(service.bookingFee) : t('notAvailable');
+  $('#booking-fee').textContent = ready ? formatBookingFee(service.bookingFee) : t('notAvailable');
   $('#payment-unavailable').textContent = t(paymentError ? 'paymentError' : 'paymentUnavailable');
   $('#payment-unavailable').hidden = ready && !paymentError;
   $('#payment-prompt').hidden = !ready || Boolean(uri) || paymentError;

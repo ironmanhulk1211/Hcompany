@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
+import { formatBookingFee, makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
 import { electricalShop, services } from '../src/services.js';
 import { translations } from '../src/translations.js';
 
@@ -79,4 +79,14 @@ test('the electrical shop is separate from bookable services', () => {
   assert.equal(services.includes(electricalShop), false);
   assert.equal(paymentReady(electricalShop), false);
   assert.equal(makePaymentLink(electricalShop, 'Asha'), null);
+});
+
+test('booking fees omit zero paise but retain fractional amounts', () => {
+  assert.equal(formatBookingFee(149), '₹149');
+  assert.equal(formatBookingFee(149.5), '₹149.50');
+  assert.equal(formatBookingFee(1234.25), '₹1,234.25');
+  const fee = 149.995;
+  const link = new URL(makePaymentLink({ ...fixtures[0], bookingFee: fee }, 'Asha'));
+  const displayed = formatBookingFee(fee).replace(/[^0-9.]/g, '');
+  assert.equal(Number(displayed), Number(link.searchParams.get('am')));
 });
