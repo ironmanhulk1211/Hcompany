@@ -16,9 +16,9 @@ export const services = [
     name: 'Electrical',
     description: 'Electrical wiring, fittings, repairs and installations for homes, shops, offices and industrial spaces.',
     image: '/images/electrical.jpg',
-    phone: '+91 9535194779',
+    phone: '',
     bookingFee: 149,
-    upiId: '9535194779@ibl',
+    upiId: '',
     upiName: 'Imran K',
   },
   {
@@ -35,5 +35,5 @@ export const services = [
 
 // Add the shop's verified phone number when available.
 export const electricalShop = {
-  phone: '',
+  phone: '+91 9535194779',
 };
