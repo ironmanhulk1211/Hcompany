@@ -6,15 +6,15 @@ export const services = [
     name: 'Fabrication and Welding',
     description: 'All types of welding and fabrication for gates, grills, railings, sheds and repairs for homes and offices.',
     image: '/images/fabrication.jpg',
-    phone: '',
-    bookingFee: null,
-    upiId: '',
-    upiName: '',
+    phone: '+918217586157',
+    bookingFee: 149,
+    upiId: '8217586157-2@ybl',
+    upiName: 'Mohammad Gouse Peer Basha',
   },
   {
     id: 'electrical',
     name: 'Electrical',
-    description: 'Dealers in all kinds of branded wires, switches, lighting, fans, geysers, and submersible cables. Complete A-to-Z electrical solutions for domestic, commercial, and industrial works.',
+    description: 'Electrical wiring, fittings, repairs and installations for homes, shops, offices and industrial spaces.',
     image: '/images/electrical.jpg',
     phone: '+91 9535194779',
     bookingFee: 149,
@@ -32,3 +32,8 @@ export const services = [
     upiName: 'K Mohammed Thoukeer',
   },
 ];
+
+// Add the shop's verified phone number when available.
+export const electricalShop = {
+  phone: '',
+};

@@ -52,8 +52,6 @@ h1 { font-size: clamp(56px, 6.5vw, 96px); line-height: 1.03; letter-spacing: -.0
 .card-number { color: #a2afa4; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 .service-text { margin: 38px 0 28px; }
 .service-text h3 { font-size: 22px; letter-spacing: -.035em; }
-.shop-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: #4b7156; font-size: 11px; font-weight: 700; line-height: 1.4; }
-.shop-badge svg { width: 15px; height: 15px; flex: none; }
 .service-text p { color: #718378; font-size: 13px; line-height: 1.55; margin-top: 8px; }
 .service-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; margin-top: auto; }
 .service-call, .service-call-unavailable, .service-book { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid #204b38; border-radius: 3px; font-size: 12px; font-weight: 700; text-align: left; }
@@ -63,6 +61,16 @@ h1 { font-size: clamp(56px, 6.5vw, 96px); line-height: 1.03; letter-spacing: -.0
 .service-book { color: #204b38; background: #fff; }
 .service-book:hover { background: #edf4e9; }
 .phone-unavailable { margin-top: 10px; color: #718378; font-size: 11px; line-height: 1.4; }
+.shop-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); margin-top: 16px; border: 1px solid #dce4da; background: #fff; }
+.shop-image { display: grid; place-items: center; padding: 32px; border-right: 1px solid #e5ebe3; }
+.shop-image img { display: block; width: 100%; max-width: 320px; height: auto; }
+.shop-body { padding: 32px; }
+.shop-body h3 { font-size: 22px; letter-spacing: -.035em; margin-top: 12px; }
+.shop-description { color: #718378; font-size: 13px; line-height: 1.65; margin-top: 10px; }
+.shop-address { display: flex; align-items: flex-start; gap: 8px; margin-top: 18px; color: #4b7156; font-size: 12px; font-style: normal; line-height: 1.55; }
+.shop-address svg { flex: none; width: 17px; height: 17px; }
+.shop-actions { margin-top: 20px; }
+.shop-actions .service-call, .shop-actions .service-call-unavailable { width: min(100%, 200px); }
 .button { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 48px; padding: 13px 17px; border-radius: 3px; border: 0; font-size: 13px; font-weight: 700; }
 .button-light { background: #f9fbf5; color: #1d4834; }
 .button-dark { background: #204b38; color: white; }
@@ -148,6 +156,10 @@ dialog::backdrop { background: #12271ed1; }
   .service-text { margin: 20px 0; }
   .service-text h3 { font-size: 18px; }
   .service-actions { grid-template-columns: 1fr 1fr; }
+  .shop-card { grid-template-columns: 1fr; }
+  .shop-image { padding: 24px; border-right: 0; border-bottom: 1px solid #e5ebe3; }
+  .shop-image img { max-width: 230px; }
+  .shop-body { padding: 22px; }
   .how-section { grid-template-columns: 1fr; gap: 30px; padding: 28px 22px; }
   .how-heading h2 { margin-top: 12px; }
   .steps { gap: 12px; }

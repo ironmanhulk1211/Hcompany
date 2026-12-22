@@ -1,5 +1,5 @@
 import QRCode from 'qrcode';
-import { services } from './services.js';
+import { electricalShop, services } from './services.js';
 import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from './payment.js';
 import { translations } from './translations.js';
 import './style.css';
@@ -103,6 +103,11 @@ async function updatePayment() {
 }
 
 renderCards();
+const shopPhone = telephoneLink(electricalShop.phone);
+$('#shop-call').hidden = !shopPhone;
+if (shopPhone) $('#shop-call').href = shopPhone;
+$('#shop-call-unavailable').hidden = Boolean(shopPhone);
+$('#shop-phone-unavailable').hidden = Boolean(shopPhone);
 cards.forEach((card) => card.querySelector('.service-book').addEventListener('click', () => {
   selectedService = services.find((service) => service.id === card.dataset.service);
   if (!selectedService) return;

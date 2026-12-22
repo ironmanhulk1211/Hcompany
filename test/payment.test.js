@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
-import { services } from '../src/services.js';
+import { electricalShop, services } from '../src/services.js';
 import { translations } from '../src/translations.js';
 
 const fixtures = [
@@ -73,4 +73,10 @@ test('payment notes use the displayed service name', () => {
     const link = new URL(makePaymentLink(readyService, 'Asha'));
     assert.equal(link.searchParams.get('tn'), `H Company - ${translations.en[service.id]} - Asha`);
   }
+});
+
+test('the electrical shop is separate from bookable services', () => {
+  assert.equal(services.includes(electricalShop), false);
+  assert.equal(paymentReady(electricalShop), false);
+  assert.equal(makePaymentLink(electricalShop, 'Asha'), null);
 });
