@@ -1,3 +1,13 @@
+// Display whole rupee amounts without decimals while preserving paise when present.
+export function formatBookingFee(amount) {
+  const rounded = Number(amount.toFixed(2));
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency', currency: 'INR',
+    minimumFractionDigits: Number.isInteger(rounded) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(rounded);
+}
+
 export function paymentReady(service) {
   return Boolean(service && typeof service.upiId === 'string' && service.upiId.trim() &&
     typeof service.upiName === 'string' && service.upiName.trim() &&

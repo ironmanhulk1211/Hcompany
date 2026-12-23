@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
-import { services } from './services.js';
-import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from './payment.js';
+import { electricalShop, services } from './services.js';
+import { formatBookingFee, makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from './payment.js';
 import { translations } from './translations.js';
 import './style.css';
 
@@ -62,7 +62,7 @@ async function updatePayment() {
   const request = ++qrGeneration;
   const ready = paymentReady(service);
   const uri = makePaymentLink(service, nameInput.value);
-  $('#booking-fee').textContent = ready ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(service.bookingFee) : t('notAvailable');
+  $('#booking-fee').textContent = ready ? formatBookingFee(service.bookingFee) : t('notAvailable');
   $('#payment-unavailable').textContent = t(paymentError ? 'paymentError' : 'paymentUnavailable');
   $('#payment-unavailable').hidden = ready && !paymentError;
   $('#payment-prompt').hidden = !ready || Boolean(uri) || paymentError;
@@ -103,11 +103,18 @@ async function updatePayment() {
 }
 
 renderCards();
+const shopPhone = telephoneLink(electricalShop.phone);
+$('#shop-call').hidden = !shopPhone;
+if (shopPhone) $('#shop-call').href = shopPhone;
+$('#shop-call-unavailable').hidden = Boolean(shopPhone);
+$('#shop-phone-unavailable').hidden = Boolean(shopPhone);
 cards.forEach((card) => card.querySelector('.service-book').addEventListener('click', () => {
   selectedService = services.find((service) => service.id === card.dataset.service);
   if (!selectedService) return;
   $('#booking-service').textContent = serviceName(selectedService);
   nameInput.value = '';
+  $('#ios-choices').open = false;
+  $('#other-upi-choice').open = false;
   paymentError = false;
   copyStatus = '';
   $('#copy-status').textContent = '';

@@ -61,6 +61,22 @@ h1 { font-size: clamp(56px, 6.5vw, 96px); line-height: 1.03; letter-spacing: -.0
 .service-book { color: #204b38; background: #fff; }
 .service-book:hover { background: #edf4e9; }
 .phone-unavailable { margin-top: 10px; color: #718378; font-size: 11px; line-height: 1.4; }
+.shop-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #dce4da; background: #fff; }
+.shop-image { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 28px; border-bottom: 1px solid #e5ebe3; }
+.shop-image img { display: block; width: 100%; height: 100%; max-width: 320px; object-fit: contain; }
+.shop-body { display: flex; flex: 1; flex-direction: column; padding: 25px; }
+.shop-body .section-kicker { margin-top: 38px; }
+.shop-body h3 { font-size: 22px; letter-spacing: -.035em; margin-top: 12px; }
+.shop-description { color: #718378; font-size: 13px; line-height: 1.65; margin-top: 10px; }
+.shop-address { display: flex; align-items: flex-start; gap: 8px; margin-top: 18px; color: #4b7156; font-size: 12px; font-style: normal; line-height: 1.55; }
+.shop-address svg { flex: none; width: 17px; height: 17px; }
+.shop-actions { margin-top: auto; padding-top: 20px; }
+.shop-actions .service-call, .shop-actions .service-call-unavailable { width: min(100%, 200px); }
+.tech-card { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); }
+.tech-card .service-image { aspect-ratio: auto; height: 300px; }
+.tech-card .service-body { padding: 32px; }
+.tech-card .service-text { margin: 20px 0; }
+.tech-card .service-actions { width: 100%; max-width: 420px; }
 .button { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 48px; padding: 13px 17px; border-radius: 3px; border: 0; font-size: 13px; font-weight: 700; }
 .button-light { background: #f9fbf5; color: #1d4834; }
 .button-dark { background: #204b38; color: white; }
@@ -108,6 +124,10 @@ dialog::backdrop { background: #12271ed1; }
 .copy-status { font-size: 11px; color: #4f6d56; }
 .copy-status:not(:empty) { margin-top: 8px; }
 .pay-button { width: 100%; margin-top: 14px; }
+.upi-choices summary { cursor: pointer; list-style: none; }
+.upi-choices summary::-webkit-details-marker { display: none; }
+.upi-choice { margin-top: 8px; border: 1px solid #cbd9ca; background: #fff; color: #204b38; }
+.upi-choice:hover { background: #edf4e9; }
 .ios-pay-hint { margin-top: 10px; color: #637568; font-size: 11px; line-height: 1.5; }
 .after-payment { font-size: 12px; line-height: 1.7; color: #647568; margin-top: 20px; }
 .after-payment strong { color: #294936; }
@@ -142,6 +162,13 @@ dialog::backdrop { background: #12271ed1; }
   .service-text { margin: 20px 0; }
   .service-text h3 { font-size: 18px; }
   .service-actions { grid-template-columns: 1fr 1fr; }
+  .shop-image { padding: 24px; }
+  .shop-image img { max-width: 230px; }
+  .shop-body { padding: 20px; }
+  .shop-body .section-kicker { margin-top: 20px; }
+  .tech-card { grid-template-columns: 1fr; }
+  .tech-card .service-image { aspect-ratio: 4 / 3; height: auto; }
+  .tech-card .service-body { padding: 20px; }
   .how-section { grid-template-columns: 1fr; gap: 30px; padding: 28px 22px; }
   .how-heading h2 { margin-top: 12px; }
   .steps { gap: 12px; }

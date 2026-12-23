@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
-import { services } from '../src/services.js';
+import { formatBookingFee, makeAppPaymentLink, makePaymentLink, paymentReady, serviceQrImage, telephoneLink } from '../src/payment.js';
+import { electricalShop, services } from '../src/services.js';
+import { translations } from '../src/translations.js';
 
 const fixtures = [
   { name: 'Fabrication', upiId: 'fabrication@example', upiName: 'Fabrication Team', bookingFee: 100 },
@@ -64,4 +65,28 @@ test('iOS payment links preserve the service, amount and customer note', () => {
   assert.equal(makeAppPaymentLink(fixtures[0], ' ', 'phonepe'), null);
   assert.equal(makeAppPaymentLink({ ...fixtures[0], upiId: '' }, 'Asha', 'googlepay'), null);
   assert.equal(makeAppPaymentLink(fixtures[0], 'Asha', 'unknown'), null);
+});
+
+test('payment notes use the displayed service name', () => {
+  for (const service of services) {
+    const readyService = { ...service, upiId: 'test@example', upiName: 'Test', bookingFee: 100 };
+    const link = new URL(makePaymentLink(readyService, 'Asha'));
+    assert.equal(link.searchParams.get('tn'), `H Company - ${translations.en[service.id]} - Asha`);
+  }
+});
+
+test('the electrical shop is separate from bookable services', () => {
+  assert.equal(services.includes(electricalShop), false);
+  assert.equal(paymentReady(electricalShop), false);
+  assert.equal(makePaymentLink(electricalShop, 'Asha'), null);
+});
+
+test('booking fees omit zero paise but retain fractional amounts', () => {
+  assert.equal(formatBookingFee(149), '₹149');
+  assert.equal(formatBookingFee(149.5), '₹149.50');
+  assert.equal(formatBookingFee(1234.25), '₹1,234.25');
+  const fee = 149.995;
+  const link = new URL(makePaymentLink({ ...fixtures[0], bookingFee: fee }, 'Asha'));
+  const displayed = formatBookingFee(fee).replace(/[^0-9.]/g, '');
+  assert.equal(Number(displayed), Number(link.searchParams.get('am')));
 });
